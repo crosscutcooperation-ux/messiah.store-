@@ -20,15 +20,6 @@ export default function HomePage({ user, onCat, onLogin, onSubscribe, onAdd, onP
       </div>
       {/* ── Hero ── */}
       <section className="home-hero fade-in-up" aria-labelledby="home-title">
-        <div className="home-hero-preview">
-          <span className="hero-preview-category">From the dairy shelf</span>
-          <strong className="hero-preview-name">{HERO_PRODUCT.name}</strong>
-          <span className="hero-preview-origin">{HERO_PRODUCT.origin} · {HERO_PRODUCT.unit}</span>
-          <div className="hero-preview-prices">
-            <span><small>Retail</small><b>{formatINR(HERO_PRODUCT.rp)}</b></span>
-            <span><small>Wholesale</small><b>{formatINR(HERO_PRODUCT.wp)}</b></span>
-          </div>
-        </div>
         <div className="home-hero-content">
           <div className="home-hero-eyebrow">Provisions for home and trade</div>
           <div className="home-hero-title">
@@ -46,6 +37,15 @@ export default function HomePage({ user, onCat, onLogin, onSubscribe, onAdd, onP
               Explore the market <span aria-hidden="true">→</span>
             </button>
           )}
+        </div>
+        <div className="home-hero-preview">
+          <span className="hero-preview-category">From the dairy shelf</span>
+          <strong className="hero-preview-name">{HERO_PRODUCT.name}</strong>
+          <span className="hero-preview-origin">{HERO_PRODUCT.origin} · {HERO_PRODUCT.unit}</span>
+          <div className="hero-preview-prices">
+            <span><small>Retail</small><b>{formatINR(HERO_PRODUCT.rp)}</b></span>
+            <span><small>Wholesale</small><b>{formatINR(HERO_PRODUCT.wp)}</b></span>
+          </div>
         </div>
       </section>
 
