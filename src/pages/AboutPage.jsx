@@ -42,7 +42,7 @@ export default function AboutPage() {
       {/* Hero */}
       <div className="about-hero fade-in-up">
         <div className="about-hero-monogram">MS</div>
-        <div className="about-hero-title">About Messiah</div>
+        <div className="about-hero-title">About Messi Store</div>
         <div className="about-hero-sub">
           Bridging the gap between farms and families — delivering wholesale value to every kitchen.
         </div>
@@ -53,7 +53,7 @@ export default function AboutPage() {
         <div className="about-section-index">01</div>
         <div className="about-section-title">Our Mission</div>
         <div className="about-section-text">
-          Messiah was built with a single purpose: to give every household and small business access
+          Messi Store was built with a single purpose: to give every household and small business access
           to the same wholesale prices that large supermarket chains have enjoyed for decades.
           <br /><br />
           We believe the price you pay for groceries shouldn't depend on the size of your wallet
@@ -133,7 +133,7 @@ export default function AboutPage() {
         <div className="acc-desc">
           Questions, bulk enquiries, partnership proposals — our team responds within 4 hours on business days.
         </div>
-        <div className="acc-email">hello@messiahstore.in</div>
+        <div className="acc-email">hello@messistore.in</div>
         <div className="acc-phone">1800-123-4567 (Toll-free)</div>
       </div>
     </div>

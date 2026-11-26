@@ -46,7 +46,7 @@ export default function LoginModal({ onClose, onSuccess }) {
               {mode === 'login' ? 'Welcome Back' : 'Create Account'}
             </div>
             <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>
-              {mode === 'login' ? 'Sign in to your Messiah account' : 'Join thousands of smart buyers'}
+              {mode === 'login' ? 'Sign in to your Messi Store account' : 'Join thousands of smart buyers'}
             </div>
           </div>
           <button onClick={onClose} style={{

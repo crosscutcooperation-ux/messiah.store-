@@ -24,16 +24,14 @@ export default function ProductInfoPage({ product, user, onAdd, onBack, onSubscr
       </div>
 
       <div className="product-info-hero" style={{ background: bg }}>
-        {product.image ? (
+        <span className="product-info-placeholder" aria-hidden="true">{product.name}</span>
+        {product.image && (
           <img
             src={product.image}
             alt={product.name}
             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+            onError={(event) => { event.currentTarget.style.display = 'none'; }}
           />
-        ) : (
-          <span className="product-info-placeholder" aria-hidden="true">
-            {product.name}
-          </span>
         )}
         <span style={{
           position:      'absolute',

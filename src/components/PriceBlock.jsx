@@ -15,7 +15,7 @@ export default function PriceBlock({ product, user, onSubscribe, compact = false
       <div className="price-row">
         {/* Retail side */}
         <div className="price-col">
-          <span className="price-label">RETAIL</span>
+          <span className="price-label">Retail</span>
           <span className={ws ? 'price-retail-dim' : 'price-retail'}>
             {formatINR(product.rp)}
           </span>
@@ -23,7 +23,7 @@ export default function PriceBlock({ product, user, onSubscribe, compact = false
 
         {/* Wholesale side */}
         <div className="price-col" style={{ alignItems: 'flex-end' }}>
-          <span className="price-label price-label-ws">WHOLESALE</span>
+          <span className="price-label price-label-ws">Wholesale</span>
           <span className={ws ? 'price-ws-active' : 'price-ws-locked'}>
             {formatINR(product.wp)}
           </span>

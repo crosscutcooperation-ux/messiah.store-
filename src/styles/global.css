@@ -43,7 +43,7 @@
   /* Typography */
   --font-display: 'Cormorant Garamond', Georgia, serif;
   --font-body:    'DM Sans', system-ui, sans-serif;
-  --font-ui:      'Space Grotesk', system-ui, sans-serif;
+  --font-ui:      'DM Sans', system-ui, sans-serif;
   --font-mono:    'Courier New', monospace;
 
   /* Spacing scale */
@@ -97,7 +97,7 @@ body {
   font-size:               15px;
   line-height:             1.5;
   color:                   var(--text-primary);
-  background: radial-gradient(circle at top left, #314b3a 0, #101713 42rem);
+  background: var(--bg-page);
   -webkit-font-smoothing:  antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -111,7 +111,7 @@ body {
   display:   flex;
   justify-content: center;
   min-height: 100vh;
-  background: #101713;
+  background: var(--bg-page);
 }
 
 .app-shell {
@@ -121,7 +121,7 @@ body {
   min-height: 100vh;
   background: var(--bg-page);
   overflow:   hidden;
-  box-shadow: 0 20px 50px rgba(15,30,20,0.2);
+  box-shadow: none;
 }
 
 /* ── Page Wrapper ── */
@@ -130,7 +130,7 @@ body {
   padding-bottom: calc(var(--nav-h) + 16px);
   min-height:     100vh;
   overflow-y:     auto;
-  background: linear-gradient(180deg, #faf8f3 0, var(--bg-page) 520px);
+  background: var(--bg-page);
 }
 
 /* ── Typography Utilities ── */
@@ -309,6 +309,10 @@ button:focus-visible,
 .fade-in-up-3 { animation-delay: 0.15s; }
 .fade-in-up-4 { animation-delay: 0.20s; }
 
+@media (prefers-reduced-motion: reduce) {
+  .fade-in-up { animation: none; }
+}
+
 /* ── Section Header ── */
 .section-header {
   display:        flex;
@@ -319,23 +323,23 @@ button:focus-visible,
 }
 .section-title {
   font-family: var(--font-display);
-  font-size:   22px;
-  font-weight: 700;
+  font-size:   26px;
+  font-weight: 500;
   color:       var(--text-primary);
   letter-spacing: 0.2px;
 }
 .section-link {
   border: 0;
   font-size:   12px;
-  font-weight: 700;
+  font-weight: 600;
   color:       var(--brand-mid);
   cursor:      pointer;
-  background: rgba(26,53,38,0.08);
-  border-radius: 999px;
-  padding: 6px 10px;
-  transition: background var(--t-fast);
+  background: transparent;
+  border-radius: 4px;
+  padding: 8px;
+  transition: color var(--t-fast);
 }
-.section-link:active { background: rgba(26,53,38,0.12); }
+.section-link:hover { color: var(--brand-deep); }
 
 /* ── Overlay backdrop ── */
 .modal-backdrop {

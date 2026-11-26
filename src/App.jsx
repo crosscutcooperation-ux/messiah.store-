@@ -24,7 +24,6 @@ import SubscriptionModal from './modals/SubscriptionModal';
 
 // Utils
 import {
-  effectivePrice,
   cartTotal,
   generateOrderId,
   todayString,

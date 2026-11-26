@@ -7,8 +7,8 @@ export default function Header({ user, cartCount, onCart, onLogin, onLogo }) {
   return (
     <header className="app-header">
       {/* Logo */}
-      <button className="header-logo pressable" onClick={onLogo} aria-label="Go to Messiah Store home">
-        <span className="header-logo-name">Messiah</span>
+      <button className="header-logo pressable" onClick={onLogo} aria-label="Go to Messi Store home">
+        <span className="header-logo-name">Messi Store</span>
         <span className="header-logo-sub">WHOLESALE · RETAIL</span>
       </button>
 

@@ -164,7 +164,7 @@ export default function PaymentPage({ total, onSuccess, onBack, done, onDone }) 
             : `Pay ${formatINR(total)}`}
         </button>
         <div className="payment-security-note" style={{ marginTop: 10 }}>
-          Secured by Messiah Store · SSL Encrypted
+          Secured by Messi Store · SSL Encrypted
         </div>
       </div>
     </div>

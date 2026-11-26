@@ -4,36 +4,42 @@
 import ProductCard from '../components/ProductCard';
 import { CATEGORIES }          from '../data/categories';
 import { PRODUCTS }            from '../data/products';
+import { formatINR }           from '../utils/helpers';
 import '../styles/pages.css';
 import '../styles/product.css';
 
 // One featured product per category
 const FEATURED = Object.values(PRODUCTS).map((arr) => arr[0]);
+const HERO_PRODUCT = PRODUCTS.dairy[0];
 
 export default function HomePage({ user, onCat, onLogin, onSubscribe, onAdd, onProductInfo }) {
   return (
     <div className="home-page">
       <div className="delivery-strip">
-        <span aria-hidden="true">✦</span> Fresh from trusted farms <span className="delivery-dot">•</span> Same-day dispatch
+        Dairy <span aria-hidden="true">·</span> Meats <span aria-hidden="true">·</span> Rice <span aria-hidden="true">·</span> Spices
       </div>
       {/* ── Hero ── */}
       <section className="home-hero fade-in-up" aria-labelledby="home-title">
-        <div className="home-hero-art" aria-hidden="true">
-          <span className="hero-orb hero-orb-one" />
-          <span className="hero-orb hero-orb-two" />
-          <span className="hero-leaf">✦</span>
+        <div className="home-hero-preview">
+          <span className="hero-preview-category">From the dairy shelf</span>
+          <strong className="hero-preview-name">{HERO_PRODUCT.name}</strong>
+          <span className="hero-preview-origin">{HERO_PRODUCT.origin} · {HERO_PRODUCT.unit}</span>
+          <div className="hero-preview-prices">
+            <span><small>Retail</small><b>{formatINR(HERO_PRODUCT.rp)}</b></span>
+            <span><small>Wholesale</small><b>{formatINR(HERO_PRODUCT.wp)}</b></span>
+          </div>
         </div>
         <div className="home-hero-content">
-          <div className="home-hero-eyebrow">{user ? `Welcome back, ${user.name.split(' ')[0]}` : 'Farm to doorstep'}</div>
+          <div className="home-hero-eyebrow">Provisions for home and trade</div>
           <div className="home-hero-title">
-            <h1 id="home-title">Everyday goods,<br /><em>exceptionally fresh.</em></h1>
+            <h1 id="home-title">The everyday<br />market, in one place</h1>
           </div>
           <div className="home-hero-sub">
-            Quality provisions for homes and growing businesses.
+            Shop dairy, meats, rice and spices with retail and wholesale prices side by side.
           </div>
           {!user ? (
             <button className="home-hero-cta" onClick={onLogin}>
-              Start shopping <span aria-hidden="true">→</span>
+              Sign in to shop <span aria-hidden="true">→</span>
             </button>
           ) : (
             <button className="home-hero-cta" onClick={() => onCat(CATEGORIES[0].id)}>
@@ -43,11 +49,11 @@ export default function HomePage({ user, onCat, onLogin, onSubscribe, onAdd, onP
         </div>
       </section>
 
-      <div className="home-metrics fade-in-up fade-in-up-1">
+      <div className="home-metrics">
         {[
-          { value: '2.4k+', label: 'Happy shoppers' },
-          { value: 'Same day', label: 'Dispatch' },
-          { value: '20–30%', label: 'Wholesale savings' },
+          { value: `${CATEGORIES.length}`, label: 'Market categories' },
+          { value: '2', label: 'Prices on each item' },
+          { value: '₹299', label: 'Monthly subscription' },
         ].map((stat) => (
           <div className="metric-card" key={stat.label}>
             <div className="metric-card-value">{stat.value}</div>
@@ -58,7 +64,7 @@ export default function HomePage({ user, onCat, onLogin, onSubscribe, onAdd, onP
 
       {/* ── Retailer Banner ── */}
       {user?.type === 'retailer' && (
-        <div className="retailer-active-banner fade-in-up" style={{ margin: '12px 14px' }}>
+        <div className="retailer-active-banner">
           <div className="rab-title">Retailer Account Active</div>
           <div className="rab-desc">
             Wholesale prices unlocked · GST: {user.gst?.toUpperCase()}
@@ -68,7 +74,7 @@ export default function HomePage({ user, onCat, onLogin, onSubscribe, onAdd, onP
 
       {/* ── Subscribe CTA ── */}
       {user?.type === 'customer' && !user.subscribed && (
-        <button className="sub-cta-banner fade-in-up" onClick={onSubscribe}>
+        <button className="sub-cta-banner" onClick={onSubscribe}>
           <div className="scb-title">Unlock Wholesale Prices</div>
           <div className="scb-desc">Save 20–30% on every item with a subscription</div>
           <div className="scb-link">Subscribe from ₹299/mo →</div>
@@ -76,7 +82,7 @@ export default function HomePage({ user, onCat, onLogin, onSubscribe, onAdd, onP
       )}
 
       {/* ── How Pricing Works ── */}
-      <div className="pricing-guide fade-in-up fade-in-up-1">
+      <div className="pricing-guide">
         <div className="section-header">
           <h2 className="section-title">How pricing works</h2>
         </div>
@@ -111,7 +117,7 @@ export default function HomePage({ user, onCat, onLogin, onSubscribe, onAdd, onP
           <button className="section-link" onClick={() => onCat(CATEGORIES[0].id)}>See all <span aria-hidden="true">→</span></button>
         </div>
       </div>
-      <div className="category-scroll fade-in-up fade-in-up-2">
+      <div className="category-scroll">
         {CATEGORIES.map((cat) => (
           <button
             type="button"
@@ -120,9 +126,9 @@ export default function HomePage({ user, onCat, onLogin, onSubscribe, onAdd, onP
             style={{ background: cat.bg }}
             onClick={() => onCat(cat.id)}
           >
-            <span className="category-pill-monogram" aria-hidden="true">{cat.name.slice(0, 1)}</span>
-            {cat.image && <img className="category-pill-image" src={cat.image} alt="" onError={(event) => { event.currentTarget.style.display = 'none'; }} />}
+            <span className="category-pill-kicker">The market</span>
             <span className="category-pill-label">{cat.name}</span>
+            <span className="category-pill-arrow" aria-hidden="true">↗</span>
           </button>
         ))}
       </div>
@@ -133,7 +139,7 @@ export default function HomePage({ user, onCat, onLogin, onSubscribe, onAdd, onP
           <h2 className="section-title">Featured picks</h2>
         </div>
       </div>
-      <div className="product-grid fade-in-up fade-in-up-3">
+      <div className="product-grid">
         {FEATURED.map((p) => (
           <ProductCard
             key={p.id}

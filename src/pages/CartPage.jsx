@@ -35,7 +35,8 @@ export default function CartPage({ cart, user, onQtyChange, onRemove, onCheckout
       {cart.map((item) => (
         <div key={item.id} className="cart-item fade-in-up">
           <div className="cart-item-image">
-            {item.image ? <img src={item.image} alt="" /> : <span>{item.name.slice(0, 1)}</span>}
+            <span>{item.name.slice(0, 1)}</span>
+            {item.image && <img src={item.image} alt="" onError={(event) => { event.currentTarget.style.display = 'none'; }} />}
           </div>
 
           <div className="cart-item-body">

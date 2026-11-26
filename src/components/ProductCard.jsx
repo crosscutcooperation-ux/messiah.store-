@@ -16,9 +16,9 @@ export default function ProductCard({ product, user, onAdd, onInfo, onSubscribe 
       <button className="product-card-image-button" onClick={onInfo} aria-label={`View details for ${product.name}`}>
         {/* Thumbnail */}
         <div className="product-card-thumb" style={{ background: bg }}>
-          <span className="product-card-placeholder" aria-hidden="true">
-            {product.name.slice(0, 1)}
-          </span>
+          <span className="product-card-shelf" aria-hidden="true">{cat?.name || 'Market'}</span>
+          <span className="product-card-thumb-name" aria-hidden="true">{product.name}</span>
+          <span className="product-card-thumb-origin" aria-hidden="true">{product.origin}</span>
           {product.image && (
             <img
               src={product.image}
