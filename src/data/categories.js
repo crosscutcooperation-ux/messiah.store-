@@ -9,7 +9,7 @@ export const CATEGORIES = [
     bg:      '#F1EBDD',
     accent:  '#D97706',
     desc:    'Fresh milk, paneer, butter & more from trusted farms.',
-    image:  '/images/categories/dairy.jpg',
+    image:  '/images/market/dairy.jpg',
   },
   {
     id:      'meats',
@@ -17,7 +17,7 @@ export const CATEGORIES = [
     bg:      '#F1E7E4',
     accent:  '#BE123C',
     desc:    'Premium cuts of chicken, mutton, fish & seafood.',
-    image:  '/images/categories/meats.jpg',
+    image:  '/images/market/meats.jpg',
   },
   {
     id:      'rice',
@@ -25,7 +25,7 @@ export const CATEGORIES = [
     bg:      '#E8EEE7',
     accent:  '#15803D',
     desc:    'Hand-picked premium grains from across India.',
-    image:  '/images/categories/rice.jpg',
+    image:  '/images/market/rice.jpg',
   }, 
   {
     id:      'spices',
@@ -33,7 +33,7 @@ export const CATEGORIES = [
     bg:      '#EFE8DC',
     accent:  '#C2410C',
     desc:    'Authentic whole & ground spices for every cuisine.',
-    image:  '/images/categories/spices.jpg',
+    image:  '/images/market/spices.jpg',
   },
 ];
 

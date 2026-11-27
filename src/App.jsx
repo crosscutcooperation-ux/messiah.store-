@@ -17,6 +17,7 @@ import CheckoutPage   from './pages/CheckoutPage';
 import PaymentPage    from './pages/PaymentPage';
 import AccountPage    from './pages/AccountPage';
 import AboutPage      from './pages/AboutPage';
+import VertexHero     from './components/VertexHero';
 
 // Modals
 import LoginModal        from './modals/LoginModal';
@@ -172,27 +173,31 @@ const updateQty = (productId, delta) => {
   //  Render
   // ══════════════════════════════════════════════
   return (
-    <div className="app-shell">
+    <div className={page === 'home' ? 'app-shell app-shell-home' : 'app-shell'}>
       {/* ── Fixed Header ── */}
       <Header
         user={user}
         cartCount={cartCount}
         onCart={() => goTo('cart')}
         onLogin={() => setShowLogin(true)}
+        page={page}
+        onNav={handleNav}
         onLogo={() => goTo('home')}
       />
 
       {/* ── Page Content ── */}
       <main className="page-content">
         {page === 'home' && (
-          <HomePage
-            user={user}
-            onCat={(id) => { setActiveCat(id); goTo('cat'); }}
-            onLogin={() => setShowLogin(true)}
-            onSubscribe={openSubscribe}
-            onAdd={addToCart}
-            onProductInfo={openProductInfo}
-          />
+          <>
+            <VertexHero onProductInfo={openProductInfo} />
+            <HomePage
+              user={user}
+              onCat={(id) => { setActiveCat(id); goTo('cat'); }}
+              onSubscribe={openSubscribe}
+              onAdd={addToCart}
+              onProductInfo={openProductInfo}
+            />
+          </>
         )}
 
         {page === 'cat' && (
@@ -200,7 +205,6 @@ const updateQty = (productId, delta) => {
             catId={activeCat}
             user={user}
             onAdd={addToCart}
-            onBack={() => goTo('home')}
             onSubscribe={openSubscribe}
             onProductInfo={openProductInfo}
             onCatChange={(id) => setActiveCat(id)}

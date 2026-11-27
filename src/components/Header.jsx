@@ -1,43 +1,29 @@
-// ─────────────────────────────────────────────
-//  Messiah Store · Header Component
-// ─────────────────────────────────────────────
 import '../styles/header.css';
 
-export default function Header({ user, cartCount, onCart, onLogin, onLogo }) {
+export default function Header({ user, cartCount, page, onNav, onCart, onLogin, onLogo }) {
   return (
     <header className="app-header">
-      {/* Logo */}
-      <button className="header-logo pressable" onClick={onLogo} aria-label="Go to Messi Store home">
-        <span className="header-logo-name">Messi Store</span>
-        <span className="header-logo-sub">WHOLESALE · RETAIL</span>
-      </button>
-
-      {/* Search */}
-      <div className="header-search" role="search" aria-label="Search products">
-        <span className="header-search-icon" aria-hidden="true">⌕</span>
-        <span className="header-search-text">Search products…</span>
-      </div>
-
-      {/* Cart */}
-      <button className="header-cart pressable" onClick={onCart} aria-label={`Open cart${cartCount ? `, ${cartCount} items` : ''}`}>
-        <span className="header-cart-label">Bag</span>
-        {cartCount > 0 && (
-          <span className="header-cart-badge">
-            {cartCount > 9 ? '9+' : cartCount}
-          </span>
-        )}
-      </button>
-
-      {/* Auth */}
-      {user ? (
-        <div className="header-avatar">
-          {user.name[0].toUpperCase()}
-        </div>
-      ) : (
-        <button className="header-signin" onClick={onLogin}>
-          Sign In
+      <div className="header-inner">
+        <button className="header-logo" onClick={onLogo} aria-label="Messi Store home">
+          Messi<span> Store</span>
         </button>
-      )}
+
+        <nav className="header-nav" aria-label="Main navigation">
+          <button onClick={() => onNav('cat')} aria-current={['cat', 'product'].includes(page) ? 'page' : undefined}>Shop</button>
+          <button onClick={() => onNav('about')} aria-current={page === 'about' ? 'page' : undefined}>About</button>
+        </nav>
+
+        <div className="header-actions">
+          {user ? (
+            <button onClick={() => onNav('account')} aria-current={page === 'account' ? 'page' : undefined}>Account</button>
+          ) : (
+            <button onClick={onLogin}>Sign in</button>
+          )}
+          <button className="header-cart" onClick={onCart} aria-current={page === 'cart' ? 'page' : undefined}>
+            Cart <span>{cartCount}</span>
+          </button>
+        </div>
+      </div>
     </header>
   );
 }

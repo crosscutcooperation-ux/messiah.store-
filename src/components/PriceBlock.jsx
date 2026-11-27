@@ -6,7 +6,7 @@
 import { formatINR, hasWholesaleAccess, discountPercent } from '../utils/helpers';
 import '../styles/product.css';
 
-export default function PriceBlock({ product, user, onSubscribe, compact = false }) {
+export default function PriceBlock({ product, user, onSubscribe }) {
   const ws  = hasWholesaleAccess(user);
   const off = discountPercent(product);
 
@@ -35,7 +35,7 @@ export default function PriceBlock({ product, user, onSubscribe, compact = false
       {/* Contextual hint pill */}
       {!user && (
         <div className="price-hint price-hint-lock">
-          Wholesale access · Subscribe or register as a GST shop
+          For subscribers and GST shop owners
         </div>
       )}
 
